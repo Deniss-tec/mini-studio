@@ -4,236 +4,255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mini Studio</title>
+<title>Mini Studio — Создание сайтов</title>
+
 <style>
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
 body {
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: white;
 }
+
 header {
-  padding: 25px;
-  background: #1e293b;
-  text-align: center;
-}
-header h1 {
-  color: #38bdf8;
-}
-.hero {
-  padding: 80px 20px;
-  text-align: center;
-}
-.hero h2 {
-  font-size: 38px;
-  margin-bottom: 20px;
-}
-.hero p {
-  color: #cbd5e1;
-  font-size: 18px;
-  margin-bottom: 30px;
-}
-.button {
-  display: inline-block;
-  background: #38bdf8;
-  color: #101827;
-  padding: 15px 25px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: bold;
-}
-.services {
-  padding: 30px 20px;
-  text-align: center;
-}
-.services h2 {
-  margin-bottom: 25px;
-  color: #38bdf8;
-}
-.card {
-  background: #1e293b;
-  padding: 25px;
-  margin: 15px auto;
-  border-radius: 15px;
-  max-width: 400px;
-}
-.card h3 {
-  margin-bottom: 12px;
-}
-.card p {
-  color: #cbd5e1;
-}
-footer {
-  padding: 25px;
-  text-align: center;
-  color: #94a3b8;
-}.portfolio {
-  padding: 50px 20px;
-  text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #111c30;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-.portfolio h2 {
-  color: #38bdf8;
-  font-size: 32px;
-  margin-bottom: 30px;
-}
-
-.project {
-  background: #1e293b;
-  max-width: 400px;
-  margin: 20px auto;
-  padding: 30px;
-  border-radius: 18px;
-  transition: 0.3s;
-  border: 1px solid #334155;
-}
-
-.project:hover {
-  transform: translateY(-8px);
-  border-color: #38bdf8;
-}
-
-.project h3 {
-  font-size: 22px;
-  margin-bottom: 15px;
-}
-
-.project p {
-  color: #cbd5e1;
-  margin-bottom: 15px;
-}
-
-.project span {
-  color: #38bdf8;
-  font-size: 14px;
-}
-.projects {
-    padding: 40px 20px;
-    text-align: center;
-}
-
-.projects h2 {
+.logo {
+    font-size: 25px;
+    font-weight: bold;
     color: #38bdf8;
-    margin-bottom: 25px;
 }
 
-.project-list {
+nav {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    gap: 10px;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+nav button:hover {
+    color: #38bdf8;
+}
+
+section {
+    display: none;
+    padding: 70px 8%;
+    min-height: 75vh;
+}
+
+section.active {
+    display: block;
+}
+
+.hero {
+    text-align: center;
+    padding-top: 110px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #aab8ca;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.main-button {
+    background: #38bdf8;
+    color: #08111f;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+h2 {
+    color: #38bdf8;
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
 }
 
-.project {
-    background: #1e293b;
+.card {
+    background: #17243a;
     padding: 25px;
-    border-radius: 15px;
-    width: 220px;
-    transition: 0.3s;
+    border-radius: 14px;
+    border: 1px solid #263a55;
 }
 
-.project:hover {
-    transform: translateY(-8px);
-    background: #26364f;
-}
-
-.project h3 {
+.card h3 {
     color: #38bdf8;
+    margin-bottom: 15px;
 }
 
-.project p {
-    color: white;
+.card p {
+    color: #b6c3d4;
+    line-height: 1.6;
+}
+
+footer {
+    background: #111c30;
+    text-align: center;
+    padding: 25px;
+    color: #8fa3bb;
+}
+
+.contact {
+    background: #17243a;
+    padding: 25px;
+    border-radius: 14px;
+    max-width: 500px;
+}
+
+.contact p {
+    margin: 15px 0;
+    color: #cbd5e1;
+}
+
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1>MINI STUDIO</h1>
+    <div class="logo">Mini Studio.</div>
+
+    <nav>
+        <button onclick="showPage('home')">Главная</button>
+        <button onclick="showPage('services')">Услуги</button>
+        <button onclick="showPage('work')">Наши работы</button>
+        <button onclick="showPage('contact')">Контакты</button>
+    </nav>
 </header>
 
-<section class="hero">
-  <h2>Создаём сайты твоей мечты</h2>
-  <p>Современный дизайн и простые решения для твоего бизнеса.</p>
-  <a class="button" href="#services">Наши услуги</a>
+<section id="home" class="active hero">
+    <h1>Создаём сайты <span>твоей мечты</span></h1>
+
+    <p>
+        Mini Studio — небольшая веб-студия,
+        которая помогает превращать идеи
+        в современные сайты.
+    </p>
+
+    <button class="main-button"
+    onclick="showPage('services')">
+        Наши услуги
+    </button>
 </section>
 
-<section class="services" id="services">
-  <h2>Наши услуги</h2>
+<section id="services">
+    <h2>Наши услуги</h2>
 
-  <div class="card">
-    <h3>🌐 Создание сайтов</h3>
-    <p>Красивые и удобные сайты для бизнеса.</p>
-  </div>
+    <div class="cards">
+        <div class="card">
+            <h3>🌐 Лендинги</h3>
+            <p>Современные одностраничные сайты для проектов и бизнеса.</p>
+        </div>
 
-  <div class="card">
-    <h3>🎨 Дизайн</h3>
-    <p>Современный внешний вид твоего проекта.</p>
-  </div>
+        <div class="card">
+            <h3>🛒 Интернет-магазины</h3>
+            <p>Красивые страницы товаров и удобная структура магазина.</p>
+        </div>
 
-  <div class="card">
-    <h3>📱 Адаптация</h3>
-    <p>Сайты, которые хорошо работают на телефонах.</p>
-  </div>
+        <div class="card">
+            <h3>💼 Бизнес-сайты</h3>
+            <p>Сайты для компаний, услуг и небольших предприятий.</p>
+        </div>
+    </div>
+</section>
+
+<section id="work">
+    <h2>Наши работы</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Проект №1</h3>
+            <p>Современный сайт для небольшого бизнеса.</p>
+        </div>
+
+        <div class="card">
+            <h3>Проект №2</h3>
+            <p>Дизайн интернет-магазина с карточками товаров.</p>
+        </div>
+
+        <div class="card">
+            <h3>Проект №3</h3>
+            <p>Стильный лендинг для нового проекта.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Связаться с нами</h2>
+
+    <div class="contact">
+        <p>Есть идея для сайта?</p>
+        <p>Мы готовы обсудить твой проект!</p>
+        <p>Mini Studio — создаём сайты с идеей.</p>
+    </div>
 </section>
 
 <footer>
-  © 2026 Mini Studio
+    © 2026 Mini Studio. Все права защищены.
 </footer>
-<section class="portfolio">
-  <h2>Наши работы</h2>
 
-  <div class="project">
-    <h3>🌐 Интернет-магазин</h3>
-    <p>Современный магазин с удобным дизайном.</p>
-    <span>HTML + CSS</span>
-  </div>
+<script>
+function showPage(page) {
+    document.querySelectorAll('section').forEach(section => {
+        section.classList.remove('active');
+    });
 
-  <div class="project">
-    <h3>💼 Сайт для бизнеса</h3>
-    <p>Сайт для представления компании в интернете.</p>
-    <span>HTML + CSS</span>
-  </div>
+    document.getElementById(page).classList.add('active');
 
-  <div class="project">
-    <h3>🎨 Личный сайт</h3>
-    <p>Стильная страница для личного бренда.</p>
-    <span>HTML + CSS</span>
-  </div>
-</section>
-<section class="projects">
-    <h2>Наши работы</h2>
-    <div class="project-card">
-        <h3>Мой первый сайт</h3>
-        <p>Современный и красивый сайт, созданный нашей студией.</p>
-    </div>
-    <div class="project-card">
-        <h3>Новый проект</h3>
-        <p>Скоро здесь появится ещё один интересный проект!</p>
-    </div>
-</section>
-<section class="projects">
-    <h2>Наши работы</h2>
-    <div class="project-list">
-        <div class="project">
-            <h3>Интернет-магазин</h3>
-            <p>Современный магазин для продажи товаров.</p>
-        </div>
+    window.scrollTo(0, 0);
+}
+</script>
 
-        <div class="project">
-            <h3>Бизнес-сайт</h3>
-            <p>Сайт для развития и продвижения бизнеса.</p>
-        </div>
-
-        <div class="project">
-            <h3>Личный сайт</h3>
-            <p>Персональная страница с информацией обо мне.</p>
-        </div>
-    </div>
-</section>
 </body>
 </html>
