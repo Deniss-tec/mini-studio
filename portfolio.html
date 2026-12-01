@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative — Portfolio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f6f2;
+  color: #171717;
+}
+
+header {
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.logo span {
+  color: #ff6138;
+}
+
+header a {
+  color: #171717;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  padding: 100px 7% 75px;
+}
+
+.label {
+  color: #ff6138;
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 10vw, 110px);
+  line-height: .98;
+  letter-spacing: -5px;
+  margin: 25px 0;
+}
+
+.hero h1 span {
+  color: #ff6138;
+}
+
+.hero p {
+  max-width: 470px;
+  color: #666;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.work {
+  padding: 60px 7%;
+}
+
+.work-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.work-title h2 {
+  font-size: 35px;
+}
+
+.work-title span {
+  color: #ff6138;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.project img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 5px;
+  transition: .3s;
+}
+
+.project img:hover {
+  transform: scale(1.02);
+}
+
+.project h3 {
+  font-size: 23px;
+  margin-top: 15px;
+}
+
+.project p {
+  color: #777;
+  margin-top: 7px;
+}
+
+.about {
+  margin: 50px 7%;
+  padding: 65px 40px;
+  background: #ff6138;
+  color: white;
+}
+
+.about h2 {
+  font-size: clamp(35px, 6vw, 60px);
+  margin-bottom: 20px;
+}
+
+.about p {
+  max-width: 650px;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.contact {
+  padding: 80px 7%;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: clamp(35px, 6vw, 65px);
+  margin-bottom: 20px;
+}
+
+.contact p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: #171717;
+  color: white;
+  padding: 16px 30px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #ff6138;
+}
+
+footer {
+  padding: 25px 7%;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  color: #777;
+  font-size: 13px;
+}
+
+@media(max-width: 650px) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .project img {
+    height: 230px;
+  }
+
+  .about {
+    padding: 45px 25px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CREATIVE<span>.</span></div>
+  <a href="#work">МОИ РАБОТЫ ↘</a>
+</header>
+
+<section class="hero">
+  <div class="label">WEB DESIGNER / CREATIVE DEVELOPER</div>
+
+  <h1>
+    ИДЕИ.<br>
+    ДИЗАЙН.<br>
+    <span>РЕЗУЛЬТАТ.</span>
+  </h1>
+
+  <p>
+    Создаю современные цифровые проекты,
+    красивые сайты и необычные дизайнерские решения.
+  </p>
+</section>
+
+<section class="work" id="work">
+  <div class="work-title">
+    <h2>Избранные <span>работы.</span></h2>
+    <span>2026</span>
+  </div>
+
+  <div class="projects">
+
+    <div class="project">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900" alt="Магазин">
+      <h3>01 / Online Store</h3>
+      <p>Дизайн интернет-магазина</p>
+    </div>
+
+    <div class="project">
+      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900" alt="Бизнес">
+      <h3>02 / Business</h3>
+      <p>Современный корпоративный сайт</p>
+    </div>
+
+    <div class="project">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900" alt="Аналитика">
+      <h3>03 / Digital Project</h3>
+      <p>Цифровой проект и аналитика</p>
+    </div>
+
+    <div class="project">
+      <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=900" alt="Рабочее место">
+      <h3>04 / Creative Space</h3>
+      <p>Дизайн творческого пространства</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="about">
+  <h2>Привет! Я создаю<br>цифровой мир.</h2>
+  <p>
+    Это демонстрационное портфолио Mini Studio.
+    Здесь представлены примеры дизайна,
+    творческих идей и веб-разработки.
+    Каждый проект — возможность создать что-то новое.
+  </p>
+</section>
+
+<section class="contact">
+  <h2>Есть идея?</h2>
+  <p>Давайте превратим её в красивый проект.</p>
+  <a href="mailto:hello@example.com" class="btn">
+    НАПИСАТЬ МНЕ ↗
+  </a>
+</section>
+
+<footer>
+  <span>CREATIVE. PORTFOLIO</span>
+  <span>© 2026 Mini Studio</span>
+</footer>
+
+</body>
+</html>
