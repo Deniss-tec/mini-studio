@@ -483,6 +483,68 @@ footer {
     padding: 25px;
   }
 }
+
+/* FUTURISTIC ABOUT SECTION */
+
+.futuristic-box {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(56,189,248,.18), transparent 40%),
+    linear-gradient(135deg, #121e32, #0b172b);
+  border: 1px solid rgba(56,189,248,.4);
+  box-shadow: 0 0 35px rgba(56,189,248,.08);
+}
+
+.futuristic-box h2 {
+  position: relative;
+  font-size: clamp(25px, 5vw, 38px);
+  margin-top: 15px;
+}
+
+.futuristic-box p {
+  position: relative;
+  max-width: 650px;
+  margin: 20px auto 0;
+}
+
+.futuristic-box .features {
+  position: relative;
+}
+
+.futuristic-box .feature,
+.futuristic-card {
+  background: rgba(56,189,248,.06);
+  border: 1px solid rgba(56,189,248,.18);
+  transition: .3s ease;
+}
+
+.futuristic-box .feature:hover,
+.futuristic-card:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 0 22px rgba(56,189,248,.16);
+  transform: translateY(-5px);
+}
+
+.about-glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -100px;
+  top: -100px;
+  background: #38bdf8;
+  filter: blur(100px);
+  opacity: .16;
+  pointer-events: none;
+}
+
+.futuristic-card {
+  border-radius: 15px;
+}
+
+.futuristic-card h3 {
+  color: #38bdf8;
+}
 </style>
 </head>
 
@@ -615,39 +677,81 @@ footer {
 
 <section id="about">
   <div class="container">
+
     <div class="section-title">
+      <span class="tag">WHO WE ARE</span>
       <h2>О <span class="blue">Mini Studio</span></h2>
-      <p>Немного о нашей студии</p>
+      <p>Создаём цифровые решения для современных идей</p>
     </div>
 
-    <div class="about-box">
-      <h2>Идеи превращаются в сайты</h2>
+    <div class="about-box futuristic-box">
+
+      <div class="about-glow"></div>
+
+      <span class="tag">FUTURE STARTS HERE</span>
+
+      <h2>
+        Мы создаём не просто сайты.<br>
+        <span class="blue">Мы создаём возможности.</span>
+      </h2>
 
       <p>
-        Mini Studio — небольшой веб-проект,
-        который развивается и учится создавать
-        современные сайты.
-        Наша цель — делать красивые,
-        понятные и удобные веб-страницы.
+        Mini Studio — развивающийся веб-проект,
+        посвящённый созданию современных,
+        стильных и удобных сайтов.
+        Мы превращаем идеи в цифровые проекты,
+        уделяя внимание дизайну, функциональности
+        и удобству использования.
       </p>
 
       <div class="features">
+
         <div class="feature">
-          <strong>Дизайн</strong>
-          <span>Современный внешний вид</span>
+          <strong>01 / DESIGN</strong>
+          <span>Современный и уникальный дизайн</span>
         </div>
 
         <div class="feature">
-          <strong>Удобство</strong>
-          <span>Простая навигация</span>
+          <strong>02 / TECHNOLOGY</strong>
+          <span>HTML, CSS и JavaScript</span>
         </div>
 
         <div class="feature">
-          <strong>Адаптация</strong>
-          <span>Для телефона и компьютера</span>
+          <strong>03 / RESPONSIVE</strong>
+          <span>Адаптация под разные устройства</span>
         </div>
+
       </div>
+
     </div>
+
+    <div class="section-title" style="margin-top:65px;">
+      <h2>Наш <span class="blue">процесс</span></h2>
+      <p>От первой идеи до готового проекта</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card futuristic-card">
+        <div class="card-icon">💡</div>
+        <h3>01. Идея</h3>
+        <p>Обсуждаем задачу, цели и пожелания будущего сайта.</p>
+      </div>
+
+      <div class="card futuristic-card">
+        <div class="card-icon">⚡</div>
+        <h3>02. Разработка</h3>
+        <p>Создаём дизайн, структуру и функциональность сайта.</p>
+      </div>
+
+      <div class="card futuristic-card">
+        <div class="card-icon">🚀</div>
+        <h3>03. Результат</h3>
+        <p>Проверяем проект и готовим его к публикации.</p>
+      </div>
+
+    </div>
+
   </div>
 </section>
 
