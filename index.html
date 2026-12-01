@@ -551,25 +551,44 @@ footer {
 </section>
 
 <section id="contact">
-  <div class="container">
-    <div class="section-title">
-      <h2>Свяжитесь <span class="blue">с нами</span></h2>
-      <p>Есть идея для сайта? Давайте обсудим!</p>
-    </div>
+  <h2>Оформить заказ</h2>
+  <p>Расскажите, какой сайт вам нужен. Мы свяжемся с вами!</p>
 
-    <div class="contact-box">
-      <div class="card-icon">📩</div>
-      <h2>Есть интересный проект?</h2>
+  <form action="https://formsubmit.co/dr1346472462@gmail.com" method="POST">
 
-      <p>
-        Мы будем рады узнать о твоей идее.
-        Контактную ссылку студии добавим здесь
-        после настройки.
-      </p>
+    <input type="hidden" name="_subject" value="Новый заказ — Mini Studio">
+    <input type="hidden" name="_captcha" value="false">
 
-      <a href="#home" class="btn">На главную</a>
-    </div>
-  </div>
+    <input
+      type="text"
+      name="Имя"
+      placeholder="Ваше имя"
+      required
+    >
+
+    <input
+      type="email"
+      name="Email"
+      placeholder="Ваша почта"
+      required
+    >
+
+    <select name="Тип сайта" required>
+      <option value="">Выберите услугу</option>
+      <option>Лендинг</option>
+      <option>Интернет-магазин</option>
+      <option>Сайт для бизнеса</option>
+      <option>Другое</option>
+    </select>
+
+    <textarea
+      name="Описание заказа"
+      placeholder="Опишите, какой сайт вам нужен..."
+      required
+    ></textarea>
+
+    <button type="submit">Отправить заявку</button>
+  </form>
 </section>
 
 </main>
