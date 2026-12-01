@@ -4,191 +4,383 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
 <title>Mini Studio — Создание сайтов</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #0b1120;
-    color: white;
+  font-family: Arial, sans-serif;
+  background: #080d19;
+  color: #fff;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    background: #111c30;
-    flex-wrap: wrap;
-    gap: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(12, 20, 36, 0.96);
+  border-bottom: 1px solid #26334b;
+  backdrop-filter: blur(12px);
+}
+
+.navbar {
+  max-width: 1150px;
+  margin: auto;
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #38bdf8;
+  font-size: 25px;
+  font-weight: bold;
+  color: #38bdf8;
+}
+
+.logo span {
+  color: white;
 }
 
 nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  display: flex;
+  gap: 25px;
 }
 
-nav button {
-    background: transparent;
-    border: none;
-    color: white;
-    padding: 10px;
-    cursor: pointer;
-    font-size: 14px;
+nav a {
+  color: #cbd5e1;
+  font-size: 14px;
+  transition: .3s;
 }
 
-nav button:hover {
-    color: #38bdf8;
+nav a:hover {
+  color: #38bdf8;
 }
 
-section {
-    display: none;
-    padding: 70px 8%;
-    min-height: 75vh;
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
 }
 
-section.active {
-    display: block;
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 22px;
 }
 
 .hero {
-    text-align: center;
-    padding-top: 110px;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 30%, #12345a 0%, transparent 65%);
+}
+
+.hero-content {
+  max-width: 780px;
+  margin: auto;
+  padding: 90px 20px;
+}
+
+.tag {
+  display: inline-block;
+  color: #38bdf8;
+  border: 1px solid #245477;
+  background: #10243b;
+  border-radius: 30px;
+  padding: 7px 17px;
+  margin-bottom: 25px;
+  font-size: 13px;
 }
 
 .hero h1 {
-    font-size: 42px;
-    margin-bottom: 20px;
+  font-size: clamp(38px, 7vw, 65px);
+  line-height: 1.15;
+  margin-bottom: 22px;
 }
 
-.hero h1 span {
-    color: #38bdf8;
+.blue {
+  color: #38bdf8;
 }
 
 .hero p {
-    color: #aab8ca;
-    line-height: 1.7;
-    margin-bottom: 30px;
+  color: #aab8ca;
+  font-size: 17px;
+  margin-bottom: 32px;
 }
 
-.main-button {
-    background: #38bdf8;
-    color: #08111f;
-    border: none;
-    padding: 14px 25px;
-    border-radius: 9px;
-    font-weight: bold;
-    cursor: pointer;
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 9px;
+  background: #38bdf8;
+  color: #07111f;
+  font-weight: bold;
+  border: 0;
+  cursor: pointer;
+  transition: .3s;
 }
 
-h2 {
-    color: #38bdf8;
-    margin-bottom: 30px;
-    font-size: 30px;
+.btn:hover {
+  background: #7dd3fc;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+  margin-left: 10px;
+}
+
+.btn-outline:hover {
+  background: #38bdf8;
+  color: #07111f;
+}
+
+section {
+  padding: 90px 0;
+  scroll-margin-top: 70px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.section-title p {
+  color: #94a3b8;
 }
 
 .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
 }
 
 .card {
-    background: #17243a;
-    padding: 25px;
-    border-radius: 14px;
-    border: 1px solid #263a55;
+  background: #121e32;
+  border: 1px solid #263750;
+  border-radius: 15px;
+  padding: 28px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: #38bdf8;
+}
+
+.card-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
 }
 
 .card h3 {
-    color: #38bdf8;
-    margin-bottom: 15px;
+  color: #38bdf8;
+  margin-bottom: 12px;
+  font-size: 21px;
 }
 
 .card p {
-    color: #b6c3d4;
-    line-height: 1.6;
+  color: #aab8ca;
+  font-size: 14px;
+}
+
+#work {
+  background: #0c1424;
+}
+
+.project {
+  overflow: hidden;
+  padding: 0;
+}
+
+.project img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.project-info {
+  padding: 23px;
+}
+
+.project-info .btn {
+  margin-top: 18px;
+}
+
+.about-box {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+  background: #121e32;
+  border: 1px solid #263750;
+  border-radius: 18px;
+  padding: 40px;
+}
+
+.about-box p {
+  color: #aab8ca;
+  margin-top: 15px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.feature {
+  background: #182942;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.feature strong {
+  display: block;
+  color: #38bdf8;
+  font-size: 19px;
+}
+
+.feature span {
+  color: #aab8ca;
+  font-size: 13px;
+}
+
+.contact-box {
+  max-width: 650px;
+  margin: auto;
+  text-align: center;
+  background: #121e32;
+  border: 1px solid #263750;
+  border-radius: 18px;
+  padding: 40px 25px;
+}
+
+.contact-box p {
+  color: #aab8ca;
+  margin: 15px 0 25px;
 }
 
 footer {
-    background: #111c30;
+  text-align: center;
+  padding: 25px;
+  background: #0c1424;
+  border-top: 1px solid #263750;
+  color: #8293aa;
+  font-size: 13px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,.8);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #17243a;
+  border: 1px solid #38bdf8;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.modal-content p {
+  color: #aab8ca;
+  margin: 15px 0;
+}
+
+.close {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 25px;
+  float: right;
+  cursor: pointer;
+}
+
+@media(max-width: 700px) {
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    background: #101b2e;
+    padding: 20px;
+    flex-direction: column;
     text-align: center;
+    gap: 20px;
+    border-bottom: 1px solid #263750;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 520px;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .section-title h2 {
+    font-size: 29px;
+  }
+
+  .btn-outline {
+    margin: 12px 0 0;
+  }
+
+  .about-box {
     padding: 25px;
-    color: #8fa3bb;
-}
-
-.contact {
-    background: #17243a;
-    padding: 25px;
-    border-radius: 14px;
-    max-width: 500px;
-}
-
-.contact p {
-    margin: 15px 0;
-    color: #cbd5e1;
-}
-
-@media(max-width: 600px) {
-    .hero h1 {
-        font-size: 32px;
-    }
-
-    header {
-        justify-content: center;
-    }
-
-    section {
-        padding: 45px 6%;
-    }
-}
-.project-card {
-    opacity: 0;
-    transform: translateY(30px);
-    animation: cardAppear 0.8s ease forwards;
-}
-
-@keyframes cardAppear {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-</style>
-<style>
-html {
-    scroll-behavior: smooth;
-}
-
-.project-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.project-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-}
-
-button {
-    transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-button:hover {
-    transform: scale(1.05);
-    opacity: 0.85;
+  }
 }
 </style>
 </head>
@@ -196,150 +388,235 @@ button:hover {
 <body>
 
 <header>
-    <div class="logo">Mini Studio.</div>
+  <div class="navbar">
+    <a href="#home" class="logo">Mini <span>Studio.</span></a>
 
-    <nav>
-        <button onclick="showPage('home')">Главная</button>
-        <button onclick="showPage('services')">Услуги</button>
-        <button onclick="showPage('work')">Наши работы</button>
-        <button onclick="showPage('contact')">Контакты</button>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="nav">
+      <a href="#home" onclick="closeMenu()">Главная</a>
+      <a href="#services" onclick="closeMenu()">Услуги</a>
+      <a href="#work" onclick="closeMenu()">Наши работы</a>
+      <a href="#about" onclick="closeMenu()">О нас</a>
+      <a href="#contact" onclick="closeMenu()">Контакты</a>
     </nav>
+  </div>
 </header>
 
-<section id="home" class="active hero">
-    <h1>Создаём сайты <span>твоей мечты</span></h1>
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">WEB DESIGN & DEVELOPMENT</span>
+
+    <h1>
+      Создаём сайты<br>
+      <span class="blue">для твоих идей</span>
+    </h1>
 
     <p>
-        Mini Studio — небольшая веб-студия,
-        которая помогает превращать идеи
-        в современные сайты.
+      Mini Studio — создаём современные,
+      красивые и удобные сайты для людей,
+      проектов и бизнеса.
     </p>
 
-    <button class="main-button"
-    onclick="showPage('services')">
-        Наши услуги
-    </button>
+    <a href="#work" class="btn">Наши работы</a>
+    <a href="#services" class="btn btn-outline">Наши услуги</a>
+  </div>
 </section>
 
 <section id="services">
-    <h2>Наши услуги</h2>
+  <div class="container">
+    <div class="section-title">
+      <h2>Наши <span class="blue">услуги</span></h2>
+      <p>Помогаем воплощать идеи в интернете</p>
+    </div>
 
     <div class="cards">
-        <div class="card">
-            <h3>🌐 Лендинги</h3>
-            <p>Современные одностраничные сайты для проектов и бизнеса.</p>
-        </div>
 
-        <div class="card">
-            <h3>🛒 Интернет-магазины</h3>
-            <p>Красивые страницы товаров и удобная структура магазина.</p>
-        </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Лендинги</h3>
+        <p>Одностраничные сайты для презентации товаров, услуг и проектов.</p>
+      </div>
 
-        <div class="card">
-            <h3>💼 Бизнес-сайты</h3>
-            <p>Сайты для компаний, услуг и небольших предприятий.</p>
-        </div>
+      <div class="card">
+        <div class="card-icon">🛒</div>
+        <h3>Интернет-магазины</h3>
+        <p>Стильные страницы товаров и удобный каталог продукции.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💼</div>
+        <h3>Бизнес-сайты</h3>
+        <p>Сайты для компаний, предпринимателей и небольших организаций.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎨</div>
+        <h3>Дизайн</h3>
+        <p>Современное оформление и удобная структура веб-страниц.</p>
+      </div>
+
     </div>
+  </div>
 </section>
-
 
 <section id="work">
-    <h2>Наши работы</h2>
+  <div class="container">
 
-    <p style="color:#aab8ca; margin-bottom:30px;">
-        Знакомьтесь с нашими проектами
-    </p>
+    <div class="section-title">
+      <h2>Наши <span class="blue">работы</span></h2>
+      <p>Примеры дизайна и будущих проектов</p>
+    </div>
 
     <div class="cards">
 
-        <div class="card">
-            <img
-                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600"
-                alt="Интернет-магазин"
-                style="width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:15px;">
-
-            <h3>🛒 Интернет-магазин</h3>
-
-            <p>
-                Современный интернет-магазин
-                с каталогом товаров и удобным дизайном.
-            </p>
-
-            <button class="main-button"
-                style="margin-top:18px;"
-                onclick="alert('Демонстрационная страница скоро появится!')">
-                Посмотреть сайт
-            </button>
+      <div class="card project">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800"
+             alt="Интернет-магазин">
+        <div class="project-info">
+          <h3>Интернет-магазин</h3>
+          <p>Демонстрационный дизайн магазина с каталогом товаров.</p>
+          <button class="btn" onclick="showProject('Интернет-магазин')">
+            Посмотреть сайт
+          </button>
         </div>
+      </div>
 
-        <div class="card">
-            <img
-                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600"
-                alt="Ресторан"
-                style="width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:15px;">
-
-            <h3>🍽 Сайт ресторана</h3>
-
-            <p>
-                Стильный сайт ресторана
-                с меню, фотографиями и информацией.
-            </p>
-
-            <button class="main-button"
-                style="margin-top:18px;"
-                onclick="alert('Демонстрационная страница скоро появится!')">
-                Посмотреть сайт
-            </button>
+      <div class="card project">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800"
+             alt="Бизнес-сайт">
+        <div class="project-info">
+          <h3>Бизнес-сайт</h3>
+          <p>Стильный сайт для современной компании.</p>
+          <button class="btn" onclick="showProject('Бизнес-сайт')">
+            Посмотреть сайт
+          </button>
         </div>
+      </div>
 
-        <div class="card">
-            <img
-                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600"
-                alt="Бизнес-сайт"
-                style="width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:15px;">
-
-            <h3>💼 Бизнес-сайт</h3>
-
-            <p>
-                Современный сайт компании
-                для представления услуг и проектов.
-            </p>
-
-            <button class="main-button"
-                style="margin-top:18px;"
-                onclick="alert('Демонстрационная страница скоро появится!')">
-                Посмотреть сайт
-            </button>
+      <div class="card project">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"
+             alt="Сайт проекта">
+        <div class="project-info">
+          <h3>Сайт проекта</h3>
+          <p>Простая и понятная презентация проекта в интернете.</p>
+          <button class="btn" onclick="showProject('Сайт проекта')">
+            Посмотреть сайт
+          </button>
         </div>
+      </div>
 
     </div>
+  </div>
 </section>
 
+<section id="about">
+  <div class="container">
+    <div class="section-title">
+      <h2>О <span class="blue">Mini Studio</span></h2>
+      <p>Немного о нашей студии</p>
+    </div>
+
+    <div class="about-box">
+      <h2>Идеи превращаются в сайты</h2>
+
+      <p>
+        Mini Studio — небольшой веб-проект,
+        который развивается и учится создавать
+        современные сайты.
+        Наша цель — делать красивые,
+        понятные и удобные веб-страницы.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <strong>Дизайн</strong>
+          <span>Современный внешний вид</span>
+        </div>
+
+        <div class="feature">
+          <strong>Удобство</strong>
+          <span>Простая навигация</span>
+        </div>
+
+        <div class="feature">
+          <strong>Адаптация</strong>
+          <span>Для телефона и компьютера</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="contact">
-    <h2>Связаться с нами</h2>
-
-    <div class="contact">
-        <p>Есть идея для сайта?</p>
-        <p>Мы готовы обсудить твой проект!</p>
-        <p>Mini Studio — создаём сайты с идеей.</p>
+  <div class="container">
+    <div class="section-title">
+      <h2>Свяжитесь <span class="blue">с нами</span></h2>
+      <p>Есть идея для сайта? Давайте обсудим!</p>
     </div>
+
+    <div class="contact-box">
+      <div class="card-icon">📩</div>
+      <h2>Есть интересный проект?</h2>
+
+      <p>
+        Мы будем рады узнать о твоей идее.
+        Контактную ссылку студии добавим здесь
+        после настройки.
+      </p>
+
+      <a href="#home" class="btn">На главную</a>
+    </div>
+  </div>
 </section>
 
+</main>
+
 <footer>
-    © 2026 Mini Studio. Все права защищены.
+  <p>© <span id="year"></span> Mini Studio. Все права защищены.</p>
+  <p>Создано с помощью HTML, CSS и JavaScript.</p>
 </footer>
 
+<div class="modal" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">×</button>
+    <h2 id="modal-title">Проект</h2>
+    <p>
+      Это демонстрационный проект Mini Studio.
+      Отдельную страницу проекта мы добавим позже.
+    </p>
+    <button class="btn" onclick="closeModal()">Понятно</button>
+  </div>
+</div>
+
 <script>
-function showPage(page) {
-    document.querySelectorAll('section').forEach(section => {
-        section.classList.remove('active');
-    });
-
-    document.getElementById(page).classList.add('active');
-
-    window.scrollTo(0, 0);
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("open");
 }
+
+function closeMenu() {
+  document.getElementById("nav").classList.remove("open");
+}
+
+function showProject(name) {
+  document.getElementById("modal-title").textContent = name;
+  document.getElementById("modal").classList.add("active");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("active");
+}
+
+function closeModalOutside(event) {
+  if (event.target.id === "modal") {
+    closeModal();
+  }
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 </script>
 
 </body>
