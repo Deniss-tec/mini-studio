@@ -339,6 +339,107 @@ footer {
   cursor: pointer;
 }
 
+/* ===== PREMIUM ORDER FORM ===== */
+
+#contact {
+  padding: 90px 22px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 20%, #12345a 0%, transparent 65%),
+    #080d19;
+}
+
+#contact h2 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+#contact > p {
+  color: #aab8ca;
+  margin-bottom: 35px;
+}
+
+#contact form {
+  max-width: 580px;
+  margin: auto;
+  padding: 35px;
+  background: rgba(18, 30, 50, 0.95);
+  border: 1px solid #263750;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+#contact input,
+#contact select,
+#contact textarea {
+  width: 100%;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #344760;
+  background: #0c1729;
+  color: white;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  outline: none;
+  transition: .3s;
+}
+
+#contact input:focus,
+#contact select:focus,
+#contact textarea:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56,189,248,.12);
+}
+
+#contact input::placeholder,
+#contact textarea::placeholder {
+  color: #8293aa;
+}
+
+#contact select {
+  color: #cbd5e1;
+}
+
+#contact select option {
+  background: #121e32;
+}
+
+#contact textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+#contact button {
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#38bdf8,#2563eb);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#contact button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(56,189,248,.25);
+}
+
+@media(max-width: 500px) {
+  #contact form {
+    padding: 22px;
+  }
+
+  #contact h2 {
+    font-size: 29px;
+  }
+}
+
 @media(max-width: 700px) {
   .menu-btn {
     display: block;
