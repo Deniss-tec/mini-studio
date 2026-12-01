@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Shop</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080d19;
+  color: white;
+}
+
+header {
+  background: #121e32;
+  padding: 22px;
+  text-align: center;
+  border-bottom: 1px solid #263750;
+}
+
+header h1 { color: #38bdf8; }
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: #10243b;
+}
+
+.hero h2 { font-size: 36px; margin-bottom: 12px; }
+.hero p { color: #aab8ca; }
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.product {
+  background: #121e32;
+  border: 1px solid #263750;
+  border-radius: 14px;
+  overflow: hidden;
+  padding-bottom: 20px;
+}
+
+.product img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.product h3, .product p {
+  margin: 12px 18px;
+}
+
+.product p { color: #38bdf8; }
+
+button {
+  background: #38bdf8;
+  color: #07111f;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8293aa;
+  background: #121e32;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mini Shop.</h1>
+  <p>Магазин интересных товаров</p>
+</header>
+
+<div class="hero">
+  <h2>Добро пожаловать!</h2>
+  <p>Открой для себя наш каталог товаров.</p>
+</div>
+
+<main class="container">
+  <h2 style="margin-bottom:25px">Наши товары</h2>
+
+  <div class="products">
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Наушники">
+      <h3>Наушники</h3>
+      <p>€29.99</p>
+      <button onclick="buy('Наушники')">Посмотреть</button>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Часы">
+      <h3>Часы</h3>
+      <p>€39.99</p>
+      <button onclick="buy('Часы')">Посмотреть</button>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Аксессуары">
+      <h3>Аксессуары</h3>
+      <p>€19.99</p>
+      <button onclick="buy('Аксессуары')">Посмотреть</button>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 Mini Shop
+</footer>
+
+<script>
+function buy(name) {
+  alert("Вы выбрали: " + name);
+}
+</script>
+
+</body>
+</html>
