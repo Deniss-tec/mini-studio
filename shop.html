@@ -190,7 +190,57 @@ return;
 alert("Это демонстрационный магазин. Настоящие заказы и оплата пока не подключены.");
 }
 renderProducts();
-renderCart();
+
+function changeQuantity(i, change){
+  cart[i] = (cart[i] || 0) + change;
+
+  if(cart[i] <= 0){
+    delete cart[i];
+  }
+
+  renderCart();
+}
+
+function removeFromCart(i){
+  delete cart[i];
+  renderCart();
+}
+
+function renderCart(){
+  let html = "";
+  let total = 0;
+  let count = 0;
+
+  for(const i in cart){
+    const p = productsData[i];
+    const qty = cart[i];
+
+    total += p.price * qty;
+    count += qty;
+
+    html += `
+      <div class="cart-item">
+        <span>${p.name}</span>
+        <span>
+          <button onclick="changeQuantity(${i}, -1)">−</button>
+          ${qty}
+          <button onclick="changeQuantity(${i}, 1)">+</button>
+          €${(p.price * qty).toFixed(2)}
+          <button onclick="removeFromCart(${i})">Удалить</button>
+        </span>
+      </div>
+    `;
+  }
+
+  document.getElementById("cartItems").innerHTML =
+    html || '<p class="empty">Корзина пока пуста.</p>';
+
+  document.getElementById("total").textContent =
+    "Итого: €" + total.toFixed(2);
+
+  document.getElementById("cartCount").textContent = count;
+}
+
 </script>
 </body>
 </html>
