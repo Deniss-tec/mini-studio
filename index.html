@@ -733,6 +733,25 @@ footer {
 #contact button:active {
   transform: scale(.98);
 }
+.price-preview {
+  padding: 18px;
+  background: rgba(56,189,248,.08);
+  border: 1px solid rgba(56,189,248,.35);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.price-preview span {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.price-preview strong {
+  color: #38bdf8;
+  font-size: 25px;
+}
 
 </style>
 </head>
@@ -981,13 +1000,20 @@ footer {
       required
     >
 
-    <select name="Тип сайта" required>
-      <option value="">Выберите услугу</option>
-      <option>Лендинг</option>
-      <option>Интернет-магазин</option>
-      <option>Сайт для бизнеса</option>
-      <option>Другое</option>
-    </select>
+<select name="Тип сайта" id="siteType" onchange="updatePrice()" required>
+  <option value="">Выберите услугу</option>
+  <option value="Лендинг">Лендинг</option>
+  <option value="Интернет-магазин">Интернет-магазин</option>
+  <option value="Сайт для бизнеса">Сайт для бизнеса</option>
+  <option value="Другое">Другое</option>
+</select>
+
+<div class="price-preview">
+  <span>Предварительная стоимость</span>
+  <strong id="priceDisplay">Выберите услугу</strong>
+</div>
+
+<input type="hidden" name="Предварительная стоимость" id="finalPrice">
 
 <select name="Бюджет проекта" required>
   <option value="">Выберите бюджет</option>
@@ -1061,6 +1087,30 @@ function closeModalOutside(event) {
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
+function updatePrice() {
+  const siteType = document.getElementById("siteType").value;
+  const priceDisplay = document.getElementById("priceDisplay");
+  const finalPrice = document.getElementById("finalPrice");
+
+  const prices = {
+    "Лендинг": 25,
+    "Интернет-магазин": 90,
+    "Сайт для бизнеса": 50,
+    "Другое": 0
+  };
+
+  if (siteType === "Другое") {
+    priceDisplay.textContent = "По договорённости";
+    finalPrice.value = "По договорённости";
+  } else if (siteType && prices[siteType] !== undefined) {
+    priceDisplay.textContent = prices[siteType] + " €";
+    finalPrice.value = prices[siteType] + " €";
+  } else {
+    priceDisplay.textContent = "Выберите услугу";
+    finalPrice.value = "";
+  }
+}
+
 </script>
 
 </body>
