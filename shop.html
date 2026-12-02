@@ -332,6 +332,20 @@ btn.classList.add("active");
 renderProducts();
 }
 
+function showFeaturedCategory(cat){
+  const buttons = document.querySelectorAll(".categories button");
+
+  buttons.forEach(btn=>{
+    if(btn.textContent.trim()===cat){
+      setCategory(cat,btn);
+    }
+  });
+
+  document.getElementById("catalog").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
 function addToCart(i){
 cart[i]=(cart[i]||0)+1;
 renderCart();
