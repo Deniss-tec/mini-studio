@@ -4,135 +4,193 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mini Shop</title>
+<title>Mini Shop — Магазин товаров</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #080d19;
-  color: white;
-}
-
-header {
-  background: #121e32;
-  padding: 22px;
-  text-align: center;
-  border-bottom: 1px solid #263750;
-}
-
-header h1 { color: #38bdf8; }
-
-.hero {
-  text-align: center;
-  padding: 65px 20px;
-  background: #10243b;
-}
-
-.hero h2 { font-size: 36px; margin-bottom: 12px; }
-.hero p { color: #aab8ca; }
-
-.container {
-  max-width: 1000px;
-  margin: auto;
-  padding: 35px 20px;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-}
-
-.product {
-  background: #121e32;
-  border: 1px solid #263750;
-  border-radius: 14px;
-  overflow: hidden;
-  padding-bottom: 20px;
-}
-
-.product img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-}
-
-.product h3, .product p {
-  margin: 12px 18px;
-}
-
-.product p { color: #38bdf8; }
-
-button {
-  background: #38bdf8;
-  color: #07111f;
-  border: 0;
-  border-radius: 8px;
-  padding: 11px 20px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-left: 18px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #8293aa;
-  background: #121e32;
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f5f0;color:#242424}
+header{background:#fff;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-size:25px;font-weight:bold;letter-spacing:-1px}
+.logo span{color:#b18b60}
+header a{color:#333;text-decoration:none;font-size:14px}
+.hero{padding:75px 20px;text-align:center;background:#eee9df}
+.hero small{color:#98744d;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-family:Georgia,serif;font-size:clamp(35px,6vw,58px);font-weight:normal;margin:18px 0}
+.hero p{color:#666;line-height:1.7}
+.container{max-width:1150px;margin:auto;padding:45px 20px}
+.section-title{font-family:Georgia,serif;font-size:32px;font-weight:normal;margin-bottom:12px}
+.sub{color:#888;margin-bottom:25px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+input{padding:14px;border:1px solid #ddd;background:white;border-radius:4px;font-size:15px;flex:1;min-width:200px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:30px}
+.categories button{border:1px solid #ddd;background:white;padding:11px 17px;border-radius:3px;cursor:pointer;color:#333}
+.categories button.active,.categories button:hover{background:#242424;color:white;border-color:#242424}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.product{background:white;border:1px solid #eee;padding-bottom:18px;transition:.2s}
+.product:hover{transform:translateY(-4px);box-shadow:0 10px 25px #0000000c}
+.product img{width:100%;height:205px;object-fit:cover;background:#eee}
+.product-info{padding:16px}
+.product small{color:#a1835e;text-transform:uppercase;font-size:10px;letter-spacing:1px}
+.product h3{font-size:18px;margin:9px 0}
+.product p{font-size:13px;color:#888;line-height:1.5;min-height:38px}
+.price{font-weight:bold;font-size:19px;margin:14px 0}
+.add{width:100%;padding:12px;background:#242424;color:white;border:0;cursor:pointer}
+.add:hover{background:#98744d}
+.cart{background:white;padding:25px;margin-top:55px;border:1px solid #eee}
+.cart h2{font-family:Georgia,serif;font-weight:normal;font-size:29px;margin-bottom:20px}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #eee;font-size:14px}
+.cart-item button{border:0;background:none;color:#a44;cursor:pointer}
+.total{font-size:21px;font-weight:bold;text-align:right;margin:20px 0}
+.checkout{background:#242424;color:white;border:0;padding:14px 22px;cursor:pointer;width:100%}
+.empty{color:#999;padding:15px 0}
+footer{background:#242424;color:#ddd;text-align:center;padding:30px;margin-top:60px;font-size:13px}
+@media(max-width:600px){
+header{padding:18px 5%}
+.hero{padding:55px 15px}
+.container{padding:35px 15px}
+.product img{height:180px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Mini Shop.</h1>
-  <p>Магазин интересных товаров</p>
+<div class="logo">MINI<span>SHOP.</span></div>
+<a href="#cart">Корзина 🛒 <span id="cartCount">0</span></a>
 </header>
 
-<div class="hero">
-  <h2>Добро пожаловать!</h2>
-  <p>Открой для себя наш каталог товаров.</p>
-</div>
+<section class="hero">
+<small>Выбирай своё</small>
+<h1>Магазин хороших вещей</h1>
+<p>Техника, аксессуары и полезные товары<br>в одном месте.</p>
+</section>
 
 <main class="container">
-  <h2 style="margin-bottom:25px">Наши товары</h2>
+<h2 class="section-title">Наш каталог</h2>
+<p class="sub">Находи интересные товары и добавляй их в корзину.</p>
 
-  <div class="products">
+<div class="tools">
+<input id="search" type="search" placeholder="Поиск товаров..." oninput="renderProducts()">
+</div>
 
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Наушники">
-      <h3>Наушники</h3>
-      <p>€29.99</p>
-      <button onclick="buy('Наушники')">Посмотреть</button>
-    </div>
+<div class="categories" id="categories">
+<button class="active" onclick="setCategory('Все',this)">Все товары</button>
+<button onclick="setCategory('Электроника',this)">Электроника</button>
+<button onclick="setCategory('Аксессуары',this)">Аксессуары</button>
+<button onclick="setCategory('Гейминг',this)">Гейминг</button>
+<button onclick="setCategory('Для дома',this)">Для дома</button>
+</div>
 
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Часы">
-      <h3>Часы</h3>
-      <p>€39.99</p>
-      <button onclick="buy('Часы')">Посмотреть</button>
-    </div>
+<div class="products" id="products"></div>
 
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Аксессуары">
-      <h3>Аксессуары</h3>
-      <p>€19.99</p>
-      <button onclick="buy('Аксессуары')">Посмотреть</button>
-    </div>
-
-  </div>
+<section class="cart" id="cart">
+<h2>Ваша корзина</h2>
+<div id="cartItems"><p class="empty">Корзина пока пуста.</p></div>
+<div class="total" id="total">Итого: €0.00</div>
+<button class="checkout" onclick="checkout()">Перейти к оформлению</button>
+</section>
 </main>
 
 <footer>
-  © 2026 Mini Shop
+<p>MINI SHOP. © 2026</p>
+<p style="margin-top:8px">Демонстрационный интернет-магазин</p>
 </footer>
 
 <script>
-function buy(name) {
-  alert("Вы выбрали: " + name);
-}
-</script>
+const productsData = [
+{name:"Беспроводные наушники",cat:"Электроника",price:39.99,desc:"Комфортное звучание каждый день.",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
+{name:"Умные часы",cat:"Электроника",price:59.99,desc:"Стильный аксессуар на каждый день.",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+{name:"Bluetooth колонка",cat:"Электроника",price:34.99,desc:"Музыка дома и в путешествии.",img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600"},
+{name:"Механическая клавиатура",cat:"Электроника",price:69.99,desc:"Удобство для работы и учёбы.",img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600"},
+{name:"Компьютерная мышь",cat:"Электроника",price:24.99,desc:"Точность и комфорт.",img:"https://images.unsplash.com/photo-1527814050087-3793815479db?w=600"},
+{name:"Фотоаппарат",cat:"Электроника",price:89.99,desc:"Сохраняй яркие моменты.",img:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600"},
+{name:"Классические часы",cat:"Аксессуары",price:44.99,desc:"Минимализм и элегантность.",img:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600"},
+{name:"Солнцезащитные очки",cat:"Аксессуары",price:19.99,desc:"Стильная деталь образа.",img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600"},
+{name:"Кожаный кошелёк",cat:"Аксессуары",price:29.99,desc:"Практичный аксессуар.",img:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=600"},
+{name:"Рюкзак",cat:"Аксессуары",price:49.99,desc:"Для учёбы, работы и поездок.",img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"},
+{name:"Сумка через плечо",cat:"Аксессуары",price:35.99,desc:"Удобная сумка на каждый день.",img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"},
+{name:"Браслет",cat:"Аксессуары",price:14.99,desc:"Небольшой стильный акцент.",img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600"},
+{name:"Игровая мышь",cat:"Гейминг",price:39.99,desc:"Точный контроль в играх.",img:"https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600"},
+{name:"Игровая гарнитура",cat:"Гейминг",price:54.99,desc:"Комфортное общение и звук.",img:"https://images.unsplash.com/photo-1599669454699-248893623440?w=600"},
+{name:"Геймпад",cat:"Гейминг",price:44.99,desc:"Удобное управление.",img:"https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=600"},
+{name:"Игровая клавиатура",cat:"Гейминг",price:64.99,desc:"Для игровых вечеров.",img:"https://images.unsplash.com/photo-1595225476474-87563907a212?w=600"},
+{name:"Коврик для мыши",cat:"Гейминг",price:16.99,desc:"Пространство для точных движений.",img:"https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=600"},
+{name:"Игровой монитор",cat:"Гейминг",price:149.99,desc:"Большой экран для развлечений.",img:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600"},
+{name:"Настольная лампа",cat:"Для дома",price:27.99,desc:"Уютное освещение рабочего места.",img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"},
+{name:"Декоративная ваза",cat:"Для дома",price:18.99,desc:"Деталь для красивого интерьера.",img:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=600"},
+{name:"Комнатное растение",cat:"Для дома",price:12.99,desc:"Немного зелени в интерьере.",img:"https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600"},
+{name:"Настенные часы",cat:"Для дома",price:32.99,desc:"Практичное украшение комнаты.",img:"https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=600"},
+{name:"Органайзер",cat:"Для дома",price:15.99,desc:"Порядок на рабочем столе.",img:"https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=600"},
+{name:"Плед",cat:"Для дома",price:25.99,desc:"Мягкость и уют для дома.",img:"https://images.unsplash.com/photo-1600369671236-e74521d4b6ad?w=600"}
+];
 
+let category="Все";
+let cart={};
+
+function renderProducts(){
+const search=document.getElementById("search").value.toLowerCase();
+const filtered=productsData.filter(p=>
+(category==="Все"||p.cat===category)&&
+(p.name.toLowerCase().includes(search)||p.cat.toLowerCase().includes(search))
+);
+document.getElementById("products").innerHTML=filtered.length?filtered.map((p)=>{
+const i=productsData.indexOf(p);
+return `<article class="product">
+<img src="${p.img}" alt="${p.name}" loading="lazy">
+<div class="product-info">
+<small>${p.cat}</small>
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<div class="price">€${p.price.toFixed(2)}</div>
+<button class="add" onclick="addToCart(${i})">Добавить в корзину</button>
+</div></article>`;
+}).join(""):'<p>Ничего не найдено.</p>';
+}
+
+function setCategory(cat,btn){
+category=cat;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+renderProducts();
+}
+
+function addToCart(i){
+cart[i]=(cart[i]||0)+1;
+renderCart();
+}
+
+function removeFromCart(i){
+delete cart[i];
+renderCart();
+}
+
+function renderCart(){
+let html="";
+let total=0;
+let count=0;
+for(const i in cart){
+const p=productsData[i];
+const qty=cart[i];
+total+=p.price*qty;
+count+=qty;
+html+=`<div class="cart-item">
+<span>${p.name} × ${qty}</span>
+<span>€${(p.price*qty).toFixed(2)} <button onclick="removeFromCart(${i})">Удалить</button></span>
+</div>`;
+}
+document.getElementById("cartItems").innerHTML=html||'<p class="empty">Корзина пока пуста.</p>';
+document.getElementById("total").textContent="Итого: €"+total.toFixed(2);
+document.getElementById("cartCount").textContent=count;
+}
+
+function checkout(){
+if(Object.keys(cart).length===0){
+alert("Сначала добавьте товары в корзину.");
+return;
+}
+alert("Это демонстрационный магазин. Настоящие заказы и оплата пока не подключены.");
+}
+renderProducts();
+renderCart();
+</script>
 </body>
 </html>
