@@ -1067,6 +1067,61 @@ footer {
   </div>
 </section>
 
+<section id="faq">
+  <div class="container">
+
+    <div class="section-title">
+      <span class="tag">FAQ / QUESTIONS</span>
+      <h2>Частые <span class="blue">вопросы</span></h2>
+      <p>Ответы на вопросы о создании сайтов</p>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Сколько стоит создание сайта?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Стоимость зависит от типа сайта и его функциональности. Предварительные цены можно посмотреть в форме заказа.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Сколько времени занимает разработка?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Срок зависит от сложности проекта, количества страниц и необходимых функций. Точные сроки обсуждаются индивидуально.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Можно ли изменить дизайн?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Да! Можно обсудить цвета, оформление, расположение блоков и другие детали будущего сайта.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Как заказать сайт?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Заполните форму заказа в разделе «Контакты» и опишите свою идею. Мы сможем обсудить детали проекта.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="section-title">
     <span class="tag">LET'S WORK TOGETHER</span>
@@ -1152,6 +1207,22 @@ function toggleMenu() {
 
 function closeMenu() {
   document.getElementById("nav").classList.remove("open");
+}
+
+function toggleFaq(button) {
+  const item = button.parentElement;
+  const answer = item.querySelector(".faq-answer");
+  const isActive = item.classList.contains("active");
+
+  document.querySelectorAll(".faq-item").forEach(faq => {
+    faq.classList.remove("active");
+    faq.querySelector(".faq-answer").style.maxHeight = null;
+  });
+
+  if (!isActive) {
+    item.classList.add("active");
+    answer.style.maxHeight = answer.scrollHeight + "px";
+  }
 }
 
 function showProject(name) {
