@@ -753,6 +753,29 @@ footer {
   font-size: 25px;
 }
 
+/* SCROLL REVEAL ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 </style>
 </head>
 
@@ -1078,6 +1101,30 @@ function closeModalOutside(event) {
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
+
+const revealElements = document.querySelectorAll(
+  ".section-title, .card, .about-box, .contact-box, #contact form"
+);
+
+revealElements.forEach(element => {
+  element.classList.add("reveal");
+});
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+revealElements.forEach(element => {
+  revealObserver.observe(element);
+});
+
 function updatePrice() {
   const siteType = document.getElementById("siteType").value;
   const priceDisplay = document.getElementById("priceDisplay");
